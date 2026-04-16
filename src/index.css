@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg: #050505;
+  --color-surface: #121214;
+  --color-accent-cyan: #00FFD1;
+  --color-accent-magenta: #FF007A;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #8E9299;
+  --color-border: #222226;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-primary font-sans overflow-hidden;
+    background-image: none;
+  }
+
+  /* Sophisticated scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 1px;
+  text-shadow: -1px 0 var(--color-accent-magenta);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -1px;
+  text-shadow: -1px 0 var(--color-accent-cyan);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  20% { clip: rect(62px, 9999px, 42px, 0); }
+  40% { clip: rect(16px, 9999px, 78px, 0); }
+  60% { clip: rect(84px, 9999px, 12px, 0); }
+  80% { clip: rect(53px, 9999px, 67px, 0); }
+  100% { clip: rect(91px, 9999px, 23px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(12px, 9999px, 54px, 0); }
+  40% { clip: rect(87px, 9999px, 32px, 0); }
+  60% { clip: rect(43px, 9999px, 91px, 0); }
+  80% { clip: rect(21px, 9999px, 15px, 0); }
+  100% { clip: rect(76px, 9999px, 48px, 0); }
+}
+
